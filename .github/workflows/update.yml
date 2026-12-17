@@ -1,0 +1,56 @@
+name: İndirimleri güncelle
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"   # her saatin 17. ve 47. dakikası (yarım saatte bir); GitHub birkaç dakika geciktirebilir
+  workflow_dispatch:        # Actions sekmesinden elle çalıştırmak için
+
+permissions:
+  contents: write
+
+concurrency:
+  group: indirim-guncelle
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Kurulum
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Siteleri tara
+        run: python -m scraper.main --debug
+
+      - name: Hata ayıklama çıktısını sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug/
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Veriyi kaydet
+        if: always()
+        run: |
+          git config user.name "indirim-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json
+          if git diff --staged --quiet; then
+            echo "Değişiklik yok"
+          else
+            git commit -m "Veri güncellendi $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase --autostash
+            git push
+          fi
