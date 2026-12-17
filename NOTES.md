@@ -16,6 +16,16 @@ tamamen ücretsiz (public repo + GitHub Actions + GitHub Pages).
 Not: 16.12.2026 itibarıyla Inditex'te sezon indirimi başlamamıştı. Zara kadın menüsünde yalnızca "ÖZEL FİYATLAR"
 vardı. Kod indirim bölümü yoksa tüm kadın kategorilerini tarayıp `oldPrice > price` olanları alıyor.
 
+## Yayın (17.12.2026)
+- Repo: https://github.com/akifyavuz41/indirimtakip (public), sayfa: https://akifyavuz41.github.io/indirimtakip/
+- Actions yazma izni ve Pages (main /docs) açıldı. Commit kimliği: repo-yerel noreply adresi.
+- **İlk çalıştırma (run 50009296433) başarısız:** 4 marka da GitHub Actions IP'sinden Akamai "Access Denied" aldı
+  (Zara: HTTP 403 /categories; diğerleri: sayfa Access Denied → "Mağaza bilgisi alınamadı"). Kod hatası değil, veri merkezi IP engeli.
+  Bot korumasını aşmaya çalışmıyoruz. Seçenek: taramayı kullanıcının bilgisayarında (ev IP'si) çalıştırıp data.json'u push'lamak.
+- **Workflow kullanıcının isteğiyle duraklatıldı (disabled_manually).** Kullanıcı bilgisayarı her gün açamayabilir,
+  yerel tarama şimdilik istenmedi; "sonra konuşuruz". Tekrar açmak: `gh workflow enable update.yml`.
+- gh yolu: `C:\Program Files\GitHub CLI\gh.exe` (PATH'e yeni terminalde gelir).
+
 ## İlk GitHub çalıştırmasından sonra yapılacaklar
 1. Actions → son çalıştırma → log: her marka için "X indirimli ürün" veya "HATA: ..." satırı.
 2. Artifacts → `debug` indir: `debug/<marka>/01.json...` ham yanıtlar, hata varsa `hata.png`/`hata.html`.
