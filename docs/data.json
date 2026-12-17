@@ -1,1 +1,38 @@
-{"updated_at": null, "brands": [], "products": []}
+{
+ "updated_at": "2026-12-17T08:22:17+00:00",
+ "brands": [
+  {
+   "key": "zara",
+   "name": "Zara",
+   "status": "error",
+   "message": "HTTP 403 (https://www.zara.com/tr/tr/categories)",
+   "count": 0,
+   "last_ok": null
+  },
+  {
+   "key": "bershka",
+   "name": "Bershka",
+   "status": "error",
+   "message": "Mağaza bilgisi alınamadı (site API isteği görülmedi)",
+   "count": 0,
+   "last_ok": null
+  },
+  {
+   "key": "pullandbear",
+   "name": "Pull&Bear",
+   "status": "error",
+   "message": "Mağaza bilgisi alınamadı (site API isteği görülmedi)",
+   "count": 0,
+   "last_ok": null
+  },
+  {
+   "key": "stradivarius",
+   "name": "Stradivarius",
+   "status": "error",
+   "message": "Mağaza bilgisi alınamadı (site API isteği görülmedi)",
+   "count": 0,
+   "last_ok": null
+  }
+ ],
+ "products": []
+}
